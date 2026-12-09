@@ -1,0 +1,111 @@
+/*
+ * Copyright (c) 2026 Septentrio N.V.
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * G5Fly NXP (MCXA154VLH), built as frdm_mcxa156 (MCXA156VLL).
+ *
+ * Zephyr has no MCXA154. It is in the same family as the MCXA156, with
+ * less memory. The pin names and functions do not depend on the package,
+ * so the frdm_mcxa156 board is used. Only pins of the 64-pin package are
+ * used, and the memory is reduced to the MCXA154 sizes.
+ *
+ *   P3_14 LPUART2 RX  <- mosaic TXD1 (COM1)
+ *   P3_15 LPUART2 TX  -> mosaic RXD1 (COM1)
+ *   P1_2  CAN0 TX     -> TJA1462 transceiver
+ *   P1_3  CAN0 RX     <- TJA1462 transceiver
+ *   P1_1  LED D2, active high
+ *   P3_27 LPI2C3 SCL  -> BMM350 magnetometer (address 0x14, INT not wired)
+ *   P3_28 LPI2C3 SDA <-> BMM350 magnetometer
+ */
+
+/ {
+	chosen {
+		/delete-property/ zephyr,code-partition;
+	};
+
+	aliases {
+		led0 = &g5fly_led;
+	};
+
+	leds {
+		compatible = "gpio-leds";
+		g5fly_led: led_g5fly {
+			gpios = <&gpio1 1 GPIO_ACTIVE_HIGH>;
+		};
+	};
+
+	soc {
+		/* LPUART2 is on the mcu but missing from the Zephyr MCXA156 devicetree */
+		lpuart2: lpuart@400a1000 {
+			compatible = "nxp,lpuart";
+			reg = <0x400a1000 0x1000>;
+			interrupts = <33 0>;
+			clocks = <&syscon MCUX_LPUART2_CLK>;
+			current-speed = <115200>;
+			pinctrl-0 = <&pinmux_lpuart2_g5fly>;
+			pinctrl-names = "default";
+			status = "okay";
+
+			gnss: gnss-nmea-generic {
+				compatible = "gnss-nmea-generic";
+			};
+		};
+	};
+};
+
+&pinctrl {
+	pinmux_lpuart2_g5fly: pinmux_lpuart2_g5fly {
+		group0 {
+			pinmux = <LPUART2_RXD_P3_14>, <LPUART2_TXD_P3_15>;
+			slew-rate = "fast";
+			drive-strength = "low";
+			input-enable;
+		};
+	};
+
+	pinmux_flexcan0_g5fly: pinmux_flexcan0_g5fly {
+		group0 {
+			pinmux = <CAN0_TXD_P1_2>, <CAN0_RXD_P1_3>;
+			slew-rate = "fast";
+			drive-strength = "low";
+			input-enable;
+		};
+	};
+};
+
+&flexcan0 {
+	pinctrl-0 = <&pinmux_flexcan0_g5fly>;
+	bitrate = <1000000>; /* DroneCAN default */
+};
+
+/* The frdm_mcxa156 board already enables LPI2C3 on P3_27/P3_28 */
+&lpi2c3 {
+	bmm350: bmm350@14 {
+		compatible = "bosch,bmm350";
+		reg = <0x14>;
+	};
+};
+
+/* MCXA154 memory: 256 KB flash, 64 KB RAM */
+&flash {
+	reg = <0 DT_SIZE_K(256)>;
+	/delete-node/ partitions;
+};
+
+&sram0 {
+	reg = <0x20000000 DT_SIZE_K(64)>;
+};
+
+/* FRDM board peripherals that are not on the G5Fly */
+&lpuart0 { status = "disabled"; };
+&lpuart1 { status = "disabled"; };
+&lpspi0 { status = "disabled"; };
+&lpadc0 { status = "disabled"; };
+&lpi2c0 { status = "disabled"; };
+&i3c0 { status = "disabled"; };
+&flexio0 { status = "disabled"; };
+&flexpwm0_pwm0 { status = "disabled"; };
+&dac0 { status = "disabled"; };
+&opamp0 { status = "disabled"; };
+&p3t1755 { status = "disabled"; };
+&temp0 { status = "disabled"; };

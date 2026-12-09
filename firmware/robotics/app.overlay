@@ -1,0 +1,24 @@
+/*
+ * Copyright (c) 2026 Septentrio N.V.
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/ {
+    zephyr,user {
+        pps-gpios = <&gpio1 9 GPIO_ACTIVE_HIGH>;    /* DF40 16, PPS_O_1 (G5 -> T1) */
+        event-gpios = <&gpio1 22 GPIO_ACTIVE_HIGH>; /* DF40 20, Event_A (T1 -> G5) */
+    };
+};
+
+&flexcomm2 {
+    status = "okay";
+};
+
+&mr_mcxn_t1_flexio_uart2 {
+    status = "okay";
+    current-speed = <115200>;
+
+    gnss: gnss-nmea-generic {
+        compatible = "gnss-nmea-generic";
+    };
+};
