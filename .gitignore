@@ -1,7 +1,53 @@
+# ===== KiCad =====
+# Backups and autosave
+*-backups/
+*.history*/
+*.bak
+*.bck
+*.kicad_pcb-bak
+*.kicad_sch-bak
+_autosave-*
+\#auto_saved_files\#
+
+# Lock files (file opened in KiCad)
+*.lck
+~*.lck
+
+# Local caches and user settings
+fp-info-cache
+*.kicad_prl
+
+# Temporary exports outside production/
+*.gbr.tmp
+*-drl_map.*
+
+# Netlists and check reports (regenerated from the project)
+*.net
+*.rpt
+*-drc.json
+*-erc.json
+
+# ===== Fabrication Toolkit =====
+# Only the Gerber zip, the BOM and the positions (CPL) are versioned in production/
+**/production/backups/
+**/production/designators.csv
+**/production/netlist.ipc
+
+# ===== Order archives =====
+# JLCPCB order packages (contain account information)
+*_JLCPCB.zip
+*_Y4[0-9].zip
+
+# ===== Firmware (Zephyr) =====
 build/
 build*/
-
-.vscode/
 *.log
 
-*prl
+# ===== OS / editors =====
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~
