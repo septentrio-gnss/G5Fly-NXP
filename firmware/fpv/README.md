@@ -112,9 +112,12 @@ The node ID is 42. To change it, edit `DRONECAN_NODE_ID` in
 
 With the G5Fly powered and the MCU-Link connected to `J5` (Tag-Connect):
 
-> **P3_29 must be high when flashing.** P3_29 is the MCXA ISP pin and it is
-> wired to the mosaic PPS. If it is low at reset, the MCU starts in ISP mode
-> and flashing can fail. Hold it high (10 kΩ to 3V3 on `J1` pin 1).
+> **Boards manufactured in September 2026 only: P3_29 must be high when
+> flashing.** On these boards, P3_29 is the MCXA ISP pin and it is wired to
+> the mosaic PPS. If it is low at reset, the MCU starts in ISP mode and
+> flashing can fail. Hold it high (10 kΩ to 3V3 on `J1` pin 1). Boards built
+> from the current files have `R35` for this and need nothing extra (see
+> [VERSIONING.md](../../VERSIONING.md)).
 
 ```bash
 west flash -d ~/zephyrproject/build-fpv -r linkserver --device MCXA156

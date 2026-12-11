@@ -51,14 +51,15 @@ The following interfaces and pin assignments are taken from the NXP schematic an
 | --- | --- | --- | --- |
 | GNSS to MCU UART | `U1` | `P3_15` (mosaic RX), `P3_14` (mosaic TX) | Link between the mosaic-G5 and the MCXA154 |
 | GNSS serial connector | `J4` | mosaic-G5 COM2 (TX, RX, RTS, CTS), 5 V | Direct mosaic-G5 access from an external device |
-| PPS and event | `J1` | `P3_29` (PPS) | mosaic-G5 PPS output and event input; PPS is also routed to the MCU |
+| PPS and event | `J1` | `P3_30` (PPS) | mosaic-G5 PPS output and event input; PPS is also routed to the MCU. On the September 2026 boards, PPS is on `P3_29` (see [VERSIONING.md](VERSIONING.md)) |
+| ISP mode | `R35` | `P3_29` (ISP) | 10 kΩ pull-up to +3.3V_DIG, so the MCU always starts in normal mode |
 | Debug UART | `TP3`–`TP5` | `P2_0` RX, `P2_1` TX | Temporary PC or Raspberry Pi debug port |
 | CAN / DroneCAN | `U3`, `J6`, `J9` | `P1_2` TX, `P1_3` RX | CAN physical layer and external DroneCAN connections |
 | CAN status LED | - | `P1_1` | CAN activity indication |
 | Magnetometer | `U4` | `P3_27` SCL, `P3_28` SDA | BMM350 interface; probe through `TP7`/`TP8` (`MAG access`) |
 | External I2C | `J7` | `P1_9` SCL, `P1_8` SDA | External sensor or expansion interface |
 | SWD programming and debug | `J5` | `P0_0` SWDIO, `P0_1` SWCLK, `P0_2` SWO | Tag-Connect TC2030 access to the MCXA154 |
-| Reset | `SW3` | `P1_29` (NRST) | Resets the MCXA154 |
+| Reset | `SW3`, `R36` | `P1_29` (NRST) | Resets the MCXA154; `R36` is a 10 kΩ pull-up |
 | USB | `J3` | USB4105-GF-A | USB 2.0 communication and board power |
 | GNSS antennas | `J10`, `J11` | MMCX-J-P-H-RA-TH1 | Main and auxiliary RF connections |
 | Mezzanine expansion | `J8` | DF40TC(2.5)-50DS-0.4V(51) | Board-to-board connection to the MR-MCXN-T1 Hub; see the [DF40 connector image](resources/integration/Connector-DF40.png) |

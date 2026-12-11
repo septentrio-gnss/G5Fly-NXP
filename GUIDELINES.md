@@ -95,7 +95,8 @@ Ensure that:
 
 * The symbol references the correct footprint
 * The footprint references the correct 3D model
-* Manufacturer or supplier fields are properly defined (e.g., LCSC ID)
+* The JLCPCB/LCSC part number is set in the `LCSC Part` field of the symbol (exact name: the Fabrication Toolkit ignores other names such as `JLCPCB`). See [PRODUCTION.md](PRODUCTION.md#3-part-numbers).
+* Footprints that are only pads or holes (test points, mounting holes, programming pads) have the **Exclude from BOM** attribute
 
 ***
 
@@ -150,7 +151,7 @@ Each hardware version contains:
 **Required**
 - `kicad/`: KiCad project files (`.kicad_pro`, `.kicad_sch`, `.kicad_pcb`)
 - `kicad/production/`: files generated with the Fabrication Toolkit
-  (Gerber and drill archive, BOM, positions/CPL, designators)
+  (Gerber and drill archive, BOM, positions/CPL)
 
 **Optional**
 - 3D model (STEP), board renders

@@ -33,12 +33,24 @@ Status values:
 ### Manufacturing
 - JLCPCB, September 2026: 2 assembled boards
 - 6-layer FR-4, 1.6 mm, OSP finish
+- V-cut requested with the remark `PCB Requirement: User.1 layer should be used as the V-cut guide layer.`
+- mosaic-G5 (`U1`) consigned to JLCPCB
+- Order procedure: [PRODUCTION.md](PRODUCTION.md)
+
+### Changes after manufacturing (not yet manufactured or tested)
+The files in [`hardware/versions/v1`](hardware/versions/v1) are not exactly the boards manufactured in September 2026. They include these changes:
+- **PPS moved from `P3_29` to `P3_30`.** `P3_29` is the MCXA154 ISP pin: when the PPS held it low at reset, the MCU started in ISP mode and flashing could fail.
+- **Added `R35`** (10 kΩ): pull-up from `P3_29` to +3.3V_DIG, so the MCU always starts normally.
+- **Added `R36`** (10 kΩ): pull-up on `NRST`.
+- **Production files regenerated from the KiCad project** (December 2026). The LCSC part numbers chosen during the September order were copied into the `LCSC Part` field of the schematic, and the test points were excluded from the BOM. Apart from the changes above, parts, board outline, V-cut and copper are identical to the September 2026 order.
 
 ### Assembly notes
 - R30 and R31 (0 Ω, marked `SHUNT`) are not populated.
 - JP1: solder the bridge for the antenna supply voltage (see [DESIGN.md](DESIGN.md)).
 
 ### Known issues
+- The copper zones cross the V-cut line (GND on F.Cu, B.Cu, In1, In2, In4; +3.3V_DIG on In3). A future revision should keep copper away from the line.
+- The silkscreen texts use the `72 Black` font, which is not a KiCad font: on a computer without it, the silkscreen is drawn with another font.
 - Some footprints and symbols still come from external libraries (EasyEDA, legacy).
 - Some 3D models are missing (3D view only, no impact on manufacturing).
 

@@ -18,7 +18,7 @@
 [MR-MCXN-T1 hub](#use-it-with-the-nxp-mr-mcxn-t1-hub) •
 [FPV drone](#use-it-on-an-fpv-drone) •
 [Antenna](#antenna) •
-[Production](#production-and-manufacturing) •
+[Production](PRODUCTION.md) •
 [Design guide](DESIGN.md) •
 [License](#license)
 
@@ -144,7 +144,7 @@ The board connects to the hub through `J8`, a Hirose DF40TC(2.5)-50DS-0.4V(51) c
 
 ### Getting started on the MR-MCXN-T1
 
-1. **Get a board**: build it from the production files in [hardware/versions/v1/kicad/production](hardware/versions/v1/kicad/production/) (see [Production and manufacturing](#production-and-manufacturing)).
+1. **Get a board**: order it from the production files in [hardware/versions/v1/kicad/production](hardware/versions/v1/kicad/production/) (see [PRODUCTION.md](PRODUCTION.md)).
 2. **Set the antenna voltage**: solder `JP1` according to your antenna (see [Antenna](#antenna)).
 3. **Stack it on the hub**: align `J8` with the hub's DF40 connector, press it in place and fix the board with the mounting screws.
 4. **Connect the antennas**: main antenna on `J10` (MAIN), and optionally a second antenna on `J11` (AUX).
@@ -220,19 +220,16 @@ An SMA-to-MMCX adapter is often needed to connect these antennas to the board.
 
 ## Production and manufacturing
 
-For a production build without hardware changes:
+The production files in [hardware/versions/v1/kicad/production](hardware/versions/v1/kicad/production/) are ready for JLCPCB: Gerbers ([G5Fly_NXP_v1.zip](hardware/versions/v1/kicad/production/G5Fly_NXP_v1.zip)), BOM with LCSC part numbers, and placement file (CPL). They are generated from the KiCad project. They include the changes made after the September 2026 boards (`R35`, `R36`, PPS on `P3_30`, see [VERSIONING.md](VERSIONING.md)).
 
-- Use the KiCad project and manufacturing files in [hardware/versions/v1/kicad](hardware/versions/v1/kicad/).
-- Provide the manufacturer with the schematic, PCB files, BOM and CPL.
-- Check the antenna connector type, jumper configuration and power options before assembly.
+The full procedure is in **[PRODUCTION.md](PRODUCTION.md)**: PCB order parameters, part sourcing, consigned mosaic-G5 modules, placement checks and regeneration of the files.
 
 ### JLCPCB requirements
 
-- Keep the default KiCad PCB setup and its calculated impedance settings.
-- Manufacture the board as a 6-layer PCB.
-- `PCB Requirement: User.1 layer should be used as the V-cut guide layer.`
-- Follow the PCB design rules in [hardware/common/design_rules/design-rules.md](hardware/common/design_rules/design-rules.md).
-- Use the [G5Fly_NXP_v1 production archive](hardware/versions/v1/kicad/production/G5Fly_NXP_v1.zip), prepared for JLCPCB.
+- 6-layer FR-4 PCB, 1.6 mm, OSP finish (see [PRODUCTION.md](PRODUCTION.md#4-ordering-the-pcb)).
+- Add this remark to the order: `PCB Requirement: User.1 layer should be used as the V-cut guide layer.`
+- The mosaic-G5 (`U1`) is not sold by JLCPCB: it must be sent to JLCPCB as a consigned part before assembly.
+- After an assembly order, check the placement corrected by JLCPCB in the order history.
 
 ## For designers and contributors
 
