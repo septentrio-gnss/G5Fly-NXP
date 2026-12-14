@@ -1,8 +1,7 @@
-﻿<div align="center">
+﻿<a name="readme-top"></a>
+<div align="center">
 
-<img src="resources/marketing/Logo_G5Fly_line.png" alt="G5Fly logo" width="60%">
-
-# G5Fly NXP
+<img src="resources/marketing/flyer-marketing-nxp.jpg" alt="G5Fly NXP: precise GNSS for NXP mobile robotics and FPV drones, with a Septentrio mosaic-G5 and an NXP MCXA154, stackable on the NXP MR-MCXN-T1 hub or any 30.5 x 30.5 mm flight controller" width="100%">
 
 **Open-source Septentrio GNSS board for NXP mobile robotics and FPV drones.**
 
@@ -13,14 +12,6 @@
 ![MCU](https://img.shields.io/badge/MCU-NXP%20MCXA154-0066A1.svg)
 ![Zephyr](https://img.shields.io/badge/RTOS-Zephyr-6E40C9.svg)
 ![KiCad](https://img.shields.io/badge/Made%20with-KiCad-314CB0.svg)
-
-[Features](#why-g5fly-nxp) •
-[MR-MCXN-T1 hub](#use-it-with-the-nxp-mr-mcxn-t1-hub) •
-[FPV drone](#use-it-on-an-fpv-drone) •
-[Antenna](#antenna) •
-[Production](PRODUCTION.md) •
-[Design guide](DESIGN.md) •
-[License](#license)
 
 </div>
 
@@ -38,22 +29,11 @@ Contributors: <a href="https://github.com/amelaille">Amélie Hidalgo Peryllous</
 Maintainer: Septentrio GNSS GitHub user <githubuser@septentrio.com><br>
 License: <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0</a> and <a href="https://www.oshwa.org/definition/">Open Source Hardware</a><br>
 
-<p align="center">
-  <img src="resources/marketing/flyer_g5fly-nxp.jpg" alt="G5Fly NXP GNSS board" width="100%">
-</p>
-
-<table>
-  <tr>
-    <td align="center"><img src="resources/integration/G5Fly-NXP_rob_onstack.png" alt="G5Fly NXP stacked on the NXP MR-MCXN-T1 hub" width="400"><br><strong>On the NXP MR-MCXN-T1 hub</strong></td>
-    <td align="center"><img src="resources/integration/G5Fly-NXP_fpv_onstack.png" alt="G5Fly NXP mounted in an FPV stack" width="400"><br><strong>In an FPV stack</strong></td>
-  </tr>
-</table>
-
 <div style="background-color:#fff8e1; border-left:5px solid #f9a825; padding:10px; border-radius:5px; margin:10px 0;">
   <strong>Status:</strong> G5Fly NXP v1 is a prototype. Boards have been manufactured and validation is in progress (see <a href="VERSIONING.md">VERSIONING.md</a>).
 </div>
 
-<details>
+<details open>
 <summary><strong>Table of contents</strong></summary>
 
 - [Why G5Fly NXP?](#why-g5fly-nxp)
@@ -184,6 +164,10 @@ G5Fly NXP also fits a standard 30.5 x 30.5 mm FPV stack. On a drone, you can use
 
 ## Interfaces
 
+<p align="center">
+  <img src="resources/marketing/flyer_g5fly-nxp.jpg" alt="G5Fly NXP interfaces: top and bottom views with numbered connectors and the interface table" width="100%">
+</p>
+
 - **DF40 (`J8`)**: MR-MCXN-T1 hub connection (GNSS UART, PPS, event, 5 V)
 - **GNSS UART (`J4`)**: mosaic-G5 COM2 with flow control, for a flight controller or companion computer
 - **PPS / event (`J1`)**: GNSS time pulse output and event input
@@ -269,4 +253,4 @@ The firmware in [firmware](firmware) is released under the [Apache License 2.0](
 
 G5Fly is open-source hardware and follows the [Open Source Hardware Definition](https://www.oshwa.org/definition/).
 
-<p align="right"><a href="#g5fly-nxp">Back to top ↑</a></p>
+<p align="right"><a href="#readme-top">Back to top ↑</a></p>
