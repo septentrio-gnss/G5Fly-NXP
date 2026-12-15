@@ -1,7 +1,7 @@
 ﻿<a name="readme-top"></a>
 <div align="center">
 
-<img src="resources/marketing/flyer-marketing-nxp.jpg" alt="G5Fly NXP: precise GNSS for NXP mobile robotics and FPV drones, with a Septentrio mosaic-G5 and an NXP MCXA154, stackable on the NXP MR-MCXN-T1 hub or any 30.5 x 30.5 mm flight controller" width="100%">
+<img src="resources/marketing/flyer-marketing-nxp.jpg" alt="G5Fly NXP: precise GNSS for NXP mobile robotics and FPV drones, with a Septentrio mosaic-G5 and an NXP MCXA154, stackable on the NXP MR-MCXN-T1 hub or any 30.5 x 30.5 mm flight controller">
 
 **Open-source Septentrio GNSS board for NXP mobile robotics and FPV drones.**
 
@@ -24,33 +24,41 @@ On the hub, the MR-MCXN-T1 reads the GNSS data directly; on its own, the board's
 
 G5Fly NXP is part of the [G5Fly](https://github.com/septentrio-gnss/G5Fly) family of open-source Septentrio GNSS boards.
 
-Author: <a href="https://github.com/TheophileRaimbault">Théophile Raimbault</a><br>
-Contributors: <a href="https://github.com/amelaille">Amélie Hidalgo Peryllous</a>, <a href="https://github.com/robbe2000martens">Robbe Martens</a><br>
-Maintainer: Septentrio GNSS GitHub user <githubuser@septentrio.com><br>
-License: <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0</a> and <a href="https://www.oshwa.org/definition/">Open Source Hardware</a><br>
-
-<div style="background-color:#fff8e1; border-left:5px solid #f9a825; padding:10px; border-radius:5px; margin:10px 0;">
-  <strong>Status:</strong> G5Fly NXP v1 is a prototype. Boards have been manufactured and validation is in progress (see <a href="VERSIONING.md">VERSIONING.md</a>).
-</div>
+<table>
+  <tr>
+    <td><strong>Author</strong></td>
+    <td><a href="https://github.com/TheophileRaimbault">Théophile Raimbault</a></td>
+  </tr>
+  <tr>
+    <td><strong>Contributors</strong></td>
+    <td><a href="https://github.com/amelaille">Amélie Hidalgo Peryllous</a>, <a href="https://github.com/robbe2000martens">Robbe Martens</a></td>
+  </tr>
+  <tr>
+    <td><strong>Maintainer</strong></td>
+    <td>Septentrio GNSS GitHub user (<a href="mailto:githubuser@septentrio.com">githubuser@septentrio.com</a>)</td>
+  </tr>
+  <tr>
+    <td><strong>License</strong></td>
+    <td><a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0</a> and <a href="https://www.oshwa.org/definition/">Open Source Hardware</a></td>
+  </tr>
+</table>
 
 <details open>
 <summary><strong>Table of contents</strong></summary>
 
 - [Why G5Fly NXP?](#why-g5fly-nxp)
 - [Who is this repository for?](#who-is-this-repository-for)
-- [Use it with the NXP MR-MCXN-T1 hub](#use-it-with-the-nxp-mr-mcxn-t1-hub)
-  - [What is the MR-MCXN-T1?](#what-is-the-mr-mcxn-t1)
-  - [What G5Fly NXP adds to the hub](#what-g5fly-nxp-adds-to-the-hub)
-  - [DF40 connection](#df40-connection)
-  - [Getting started on the MR-MCXN-T1](#getting-started-on-the-mr-mcxn-t1)
-- [Use it on an FPV drone](#use-it-on-an-fpv-drone)
-- [Interfaces](#interfaces)
-- [Antenna](#antenna)
-  - [Recommended antennas](#recommended-antennas)
-- [Production and manufacturing](#production-and-manufacturing)
-  - [JLCPCB requirements](#jlcpcb-requirements)
-- [For designers and contributors](#for-designers-and-contributors)
-- [Repository structure](#repository-structure)
+- **[User guide](#user-guide)**
+  - [Use it with the NXP MR-MCXN-T1 hub](#use-it-with-the-nxp-mr-mcxn-t1-hub)
+  - [Use it on an FPV drone](#use-it-on-an-fpv-drone)
+  - [Interfaces](#interfaces)
+  - [Antenna](#antenna)
+- **[Developer guide](#developer-guide)**
+  - [Production and manufacturing](#production-and-manufacturing)
+  - [Hardware design](#hardware-design)
+  - [Firmware development](#firmware-development)
+  - [Repository structure](#repository-structure)
+  - [Contributing](#contributing)
 - [License](#license)
 
 </details>
@@ -67,20 +75,27 @@ License: <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Comm
 
 <table>
   <tr>
-    <td align="center"><img src="resources/board/G5Fly-NXP_rob_top.png" alt="G5Fly NXP robotics version, top view" width="300"><br><strong>Robotics version, top</strong></td>
-    <td align="center"><img src="resources/board/G5Fly-NXP_rob_bottom.png" alt="G5Fly NXP robotics version, bottom view" width="300"><br><strong>Robotics version, bottom</strong></td>
+    <td align="center" valign="bottom"><img src="resources/board/G5Fly-NXP_rob_top.png" alt="G5Fly NXP robotics version, top view" ><br><strong>Robotics version, top</strong></td>
+    <td align="center" valign="bottom"><img src="resources/board/G5Fly-NXP_rob_bottom.png" alt="G5Fly NXP robotics version, bottom view" width="540"><br><strong>Robotics version, bottom</strong></td>
   </tr>
   <tr>
-    <td align="center"><img src="resources/board/G5Fly-NXP_fpv_top.png" alt="G5Fly NXP FPV version, top view" width="300"><br><strong>FPV version, top</strong></td>
-    <td align="center"><img src="resources/board/G5Fly-NXP_fpv_bottom.png" alt="G5Fly NXP FPV version, bottom view" width="300"><br><strong>FPV version, bottom</strong></td>
+    <td align="center" valign="bottom"><img src="resources/board/G5Fly-NXP_fpv_top.png" alt="G5Fly NXP FPV version, top view" ><br><strong>FPV version, top</strong></td>
+    <td align="center" valign="bottom"><img src="resources/board/G5Fly-NXP_fpv_bottom.png" alt="G5Fly NXP FPV version, bottom view" width="460"><br><strong>FPV version, bottom</strong></td>
   </tr>
 </table>
 
 ## Who is this repository for?
 
-- **Robotics developers** using the NXP MR-MCXN-T1 hub: start with [Use it with the NXP MR-MCXN-T1 hub](#use-it-with-the-nxp-mr-mcxn-t1-hub).
-- **Drone builders** who want a Septentrio GNSS board in their FPV stack: go to [Use it on an FPV drone](#use-it-on-an-fpv-drone).
-- **Designers** who want to understand the hardware or make a custom version: go to [DESIGN.md](DESIGN.md).
+This documentation has two parts. Pick the one that matches what you want to do.
+
+| | [User guide](#user-guide) | [Developer guide](#developer-guide) |
+|---|---|---|
+| **For** | Robotics engineers and drone builders who want to install and use the board as-is | Hardware and firmware developers who want to manufacture, modify or extend the board |
+| **You will find** | Setup on the MR-MCXN-T1 hub, setup on an FPV drone, interfaces, antenna | Production files, hardware design, firmware sources, repository structure, contribution rules |
+
+# User guide
+
+This part explains how to install, connect and use G5Fly NXP. You do not need to modify the hardware or the firmware.
 
 ## Use it with the NXP MR-MCXN-T1 hub
 
@@ -99,7 +114,7 @@ G5Fly NXP turns the hub into a high-precision GNSS node for your robot:
 - **Event input**: lets the hub timestamp an external event with GNSS time
 - **Power from the hub**: the board runs from the hub's 5 V supply through the DF40 connector, with no extra cable
 <p align="center">
-  <img src="resources/schematics/G5Fly_with_NXP_drawio.png" alt="G5Fly NXP connected to the MR-MCXN-T1 hub" width="90%"><br>
+  <img src="resources/schematics/G5Fly_with_NXP_drawio.png" alt="G5Fly NXP connected to the MR-MCXN-T1 hub"><br>
   <em>G5Fly NXP and the MR-MCXN-T1 hub</em>
 </p>
 
@@ -117,14 +132,14 @@ The board connects to the hub through `J8`, a Hirose DF40TC(2.5)-50DS-0.4V(51) c
 
 <table>
   <tr>
-    <td align="center"><img src="resources/integration/3D_Housing_G5Fly_t1.png" alt="G5Fly NXP in the MR-MCXN-T1 housing" width="300"><br><strong>MR-MCXN-T1 housing</strong></td>
-    <td align="center"><img src="resources/integration/Connector-DF40.png" alt="DF40 connector" width="300"><br><strong>DF40 connector</strong></td>
+    <td align="center"><img src="resources/integration/3D_Housing_G5Fly_t1.png" alt="G5Fly NXP in the MR-MCXN-T1 housing" ><br><strong>MR-MCXN-T1 housing</strong></td>
+    <td align="center"><img src="resources/integration/Connector-DF40.png" alt="DF40 connector" width="500"><br><strong>DF40 connector</strong></td>
   </tr>
 </table>
 
 ### Getting started on the MR-MCXN-T1
 
-1. **Get a board**: order it from the production files in [hardware/versions/v1/kicad/production](hardware/versions/v1/kicad/production/) (see [PRODUCTION.md](PRODUCTION.md)).
+1. **Get a board**: have it manufactured from the production files (see [Production and manufacturing](#production-and-manufacturing)).
 2. **Set the antenna voltage**: solder `JP1` according to your antenna (see [Antenna](#antenna)).
 3. **Stack it on the hub**: align `J8` with the hub's DF40 connector, press it in place and fix the board with the mounting screws.
 4. **Connect the antennas**: main antenna on `J10` (MAIN), and optionally a second antenna on `J11` (AUX).
@@ -183,9 +198,8 @@ G5Fly NXP also fits a standard 30.5 x 30.5 mm FPV stack. On a drone, you can use
 - Check the antenna connector and the `JP1` configuration before powering the board.
 - Route the antenna cable away from motors, ESCs and other noisy electronics, and mount the antenna with a clear view of the sky.
 
-<div style="background-color:#ffebee; border-left:5px solid #c62828; padding:10px; border-radius:5px; margin:10px 0;">
-  <strong>Warning:</strong> Solder <code>JP1</code> before using an active antenna. If the jumper is left open, the <code>VANT</code> net is not powered and the antenna may not work, causing a significant loss of GNSS performance. Select only one voltage according to the antenna datasheet.
-</div>
+> [!WARNING]
+> **Solder `JP1` before using an active antenna.** If the jumper is left open, the `VANT` net is not powered and the antenna may not work, causing a significant loss of GNSS performance. Select only one voltage according to the antenna datasheet.
 
 <table>
   <tr>
@@ -202,6 +216,10 @@ G5Fly NXP also fits a standard 30.5 x 30.5 mm FPV stack. On a drone, you can use
 
 An SMA-to-MMCX adapter is often needed to connect these antennas to the board.
 
+# Developer guide
+
+This part is for developers who want to manufacture the board, understand its design, change the firmware or contribute to the project.
+
 ## Production and manufacturing
 
 The production files in [hardware/versions/v1/kicad/production](hardware/versions/v1/kicad/production/) are ready for JLCPCB: Gerbers ([G5Fly_NXP_v1.zip](hardware/versions/v1/kicad/production/G5Fly_NXP_v1.zip)), BOM with LCSC part numbers, and placement file (CPL). They are generated from the KiCad project. They include the changes made after the September 2026 boards (`R35`, `R36`, PPS on `P3_30`, see [VERSIONING.md](VERSIONING.md)).
@@ -215,7 +233,7 @@ The full procedure is in **[PRODUCTION.md](PRODUCTION.md)**: PCB order parameter
 - The mosaic-G5 (`U1`) is not sold by JLCPCB: it must be sent to JLCPCB as a consigned part before assembly.
 - After an assembly order, check the placement corrected by JLCPCB in the order history.
 
-## For designers and contributors
+## Hardware design
 
 The detailed hardware design guide is in [DESIGN.md](DESIGN.md). It covers:
 
@@ -224,13 +242,17 @@ The detailed hardware design guide is in [DESIGN.md](DESIGN.md). It covers:
 - How to create a custom derivative board
 - Manufacturing and validation recommendations
 
-The DF40 pin assignment on the hub side (UART, PPS and Event A pins) is described in the [robotics firmware guide](firmware/robotics/README.md#pins-used-on-the-df40-connector).
-
 Useful resources:
 
 - NXP schematic: [resources/schematics/G5Fly_NXP_schematics.pdf](resources/schematics/G5Fly_NXP_schematics.pdf)
 - Block diagram: [resources/schematics/G5Fly_NXP_drawio.png](resources/schematics/G5Fly_NXP_drawio.png)
-- Contribution rules: [GUIDELINES.md](GUIDELINES.md) and [VERSIONING.md](VERSIONING.md)
+
+## Firmware development
+
+The [firmware](firmware) folder contains two Zephyr applications. Its [README](firmware/README.md) helps you pick one.
+
+- [firmware/robotics](firmware/robotics): runs on the MR-MCXN-T1 hub. The DF40 pin assignment on the hub side (UART, PPS and Event A pins) is described in its [guide](firmware/robotics/README.md#pins-used-on-the-df40-connector).
+- [firmware/fpv](firmware/fpv): runs on the G5Fly MCXA154, DroneCAN GPS and compass for ArduPilot and PX4.
 
 ## Repository structure
 
@@ -240,7 +262,11 @@ Useful resources:
   - [firmware/fpv](firmware/fpv): for the G5Fly MCXA154, DroneCAN GPS and compass for ArduPilot and PX4
 - [resources](resources): photos, marketing visuals, schematics and MR-MCXN-T1 integration documents
 
-## License
+## Contributing
+
+Read [GUIDELINES.md](GUIDELINES.md) before contributing, and [VERSIONING.md](VERSIONING.md) for the board versions and the changes between them.
+
+# License
 
 The G5Fly hardware design files (schematics, PCB layouts, production files) and documentation are released under the [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/) (CC BY-SA 4.0). See the [LICENSE](LICENSE) file for the full text.
 
