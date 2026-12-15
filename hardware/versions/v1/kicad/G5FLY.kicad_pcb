@@ -873,7 +873,7 @@
 			(uuid "cd7cc5e5-df34-4304-9325-ef060d68531e")
 		)
 		(embedded_fonts no)
-		(model "/home/robbe-martens/internship_septentrio/previous_interns/G5Fly-NXP/hardware/common/3d_models/SM04B-GHS-TB(LF)(SN)---3DModel-STEP-56544.STEP"
+		(model "${KIPRJMOD}/../../../common/3d_models/SM04B-GHS-TB(LF)(SN)---3DModel-STEP-56544.STEP"
 			(offset
 				(xyz 0 -2.5 0)
 			)
@@ -3045,7 +3045,7 @@
 			(uuid "269cfff3-fc94-4068-a0ac-cc480a452812")
 		)
 		(embedded_fonts no)
-		(model "/home/robbe-martens/internship_septentrio/previous_interns/G5Fly-NXP/hardware/common/3d_models/mosaic-G5_colour.step"
+		(model "${KIPRJMOD}/../../../common/3d_models/mosaic-G5_colour.step"
 			(offset
 				(xyz -8.25 11.25 0)
 			)
@@ -4566,7 +4566,7 @@
 			(uuid "59cfd105-6445-4079-8a07-6f00742fb86a")
 		)
 		(embedded_fonts no)
-		(model "/home/robbe-martens/internship_septentrio/previous_interns/G5Fly-NXP/hardware/common/3d_models/SM04B-GHS-TB(LF)(SN)---3DModel-STEP-56544.STEP"
+		(model "${KIPRJMOD}/../../../common/3d_models/SM04B-GHS-TB(LF)(SN)---3DModel-STEP-56544.STEP"
 			(offset
 				(xyz 0 -2.5 0)
 			)
@@ -5694,7 +5694,7 @@
 			(uuid "903a206f-c3be-4e36-aef0-c0cc0ae524d6")
 		)
 		(embedded_fonts no)
-		(model "/home/robbe-martens/internship_septentrio/previous_interns/G5Fly-NXP/hardware/common/3d_models/SM06B-GHS-TB(LF)(SN)--3DModel-STEP-56544.STEP"
+		(model "${KIPRJMOD}/../../../common/3d_models/SM06B-GHS-TB(LF)(SN)--3DModel-STEP-56544.STEP"
 			(offset
 				(xyz -5.4 -2.5 0)
 			)
@@ -7019,7 +7019,7 @@
 			(uuid "2c51cda8-040a-4cc5-99d7-60eb7a0a3d09")
 		)
 		(embedded_fonts no)
-		(model "/home/robbe-martens/internship_septentrio/previous_interns/G5Fly-NXP/hardware/common/3d_models/UFQFN-6_L1.7-W1.5.step"
+		(model "${KIPRJMOD}/../../../common/3d_models/UFQFN-6_L1.7-W1.5.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -7903,7 +7903,7 @@
 			(uuid "6095141c-da59-40b8-a893-e37ab160b1f2")
 		)
 		(embedded_fonts no)
-		(model "/home/robbe-martens/internship_septentrio/previous_interns/G5Fly-NXP/hardware/common/3d_models/SM03B-GHS-TB-LF--SN---3DModel-STEP-56544.STEP"
+		(model "${KIPRJMOD}/../../../common/3d_models/SM03B-GHS-TB-LF--SN---3DModel-STEP-56544.STEP"
 			(offset
 				(xyz 0 -0.5 0)
 			)
@@ -9008,7 +9008,7 @@
 			(uuid "3feae716-8f4b-4f09-a02f-e0f7017185da")
 		)
 		(embedded_fonts no)
-		(model "/home/robbe-martens/internship_septentrio/previous_interns/G5Fly-NXP/hardware/common/3d_models/SM04B-GHS-TB(LF)(SN)---3DModel-STEP-56544.STEP"
+		(model "${KIPRJMOD}/../../../common/3d_models/SM04B-GHS-TB(LF)(SN)---3DModel-STEP-56544.STEP"
 			(offset
 				(xyz 0 -2.5 0)
 			)
@@ -10029,7 +10029,7 @@
 			(uuid "124a7b87-fcba-4f27-aa29-db024b64e2da")
 		)
 		(embedded_fonts no)
-		(model "/home/robbe-martens/internship_septentrio/previous_interns/G5Fly-NXP/hardware/common/3d_models/TPS7A9401DSCR--3DModel-STEP-56544.STEP"
+		(model "${KIPRJMOD}/../../../common/3d_models/TPS7A9401DSCR--3DModel-STEP-56544.STEP"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -10528,7 +10528,7 @@
 			(uuid "3d052fd7-5ca4-4969-862b-312c850d08cf")
 		)
 		(embedded_fonts no)
-		(model "/home/robbe-martens/internship_septentrio/previous_interns/G5Fly-NXP/hardware/common/3d_models/OT201624MJBA4SL.step"
+		(model "${KIPRJMOD}/../../../common/3d_models/OT201624MJBA4SL.step"
 			(offset
 				(xyz 0 0 0.5)
 			)
@@ -14847,7 +14847,7 @@
 			(uuid "fb2abb23-7c4b-421e-8343-336badbecb49")
 		)
 		(embedded_fonts no)
-		(model "/home/robbe-martens/internship_septentrio/previous_interns/G5Fly-NXP/hardware/common/3d_models/TPS7A9401DSCR--3DModel-STEP-56544.STEP"
+		(model "${KIPRJMOD}/../../../common/3d_models/TPS7A9401DSCR--3DModel-STEP-56544.STEP"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -15580,7 +15580,7 @@
 			(uuid "010c6263-7070-4baa-b66e-4bd727b1e448")
 		)
 		(embedded_fonts no)
-		(model "/home/robbe-martens/internship_septentrio/previous_interns/G5Fly-NXP/hardware/common/3d_models/XC8111AA01MR-G--3DModel-STEP-510211.STEP"
+		(model "${KIPRJMOD}/../../../common/3d_models/XC8111AA01MR-G--3DModel-STEP-510211.STEP"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -16006,7 +16006,7 @@
 			(uuid "3f89c538-b907-4286-bf7b-d419b5163903")
 		)
 		(embedded_fonts no)
-		(model "/home/robbe-martens/internship_septentrio/previous_interns/G5Fly-NXP/hardware/common/3d_models/PESD5V0S1UL,315.STEP"
+		(model "${KIPRJMOD}/../../../common/3d_models/PESD5V0S1UL,315.STEP"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -16273,7 +16273,7 @@
 			(uuid "557fd644-58fd-4d30-81e2-ea28d9cd01ca")
 		)
 		(embedded_fonts no)
-		(model "/home/robbe-martens/internship_septentrio/previous_interns/G5Fly-NXP/hardware/common/3d_models/XC8111AA01MR-G--3DModel-STEP-510211.STEP"
+		(model "${KIPRJMOD}/../../../common/3d_models/XC8111AA01MR-G--3DModel-STEP-510211.STEP"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -16890,7 +16890,7 @@
 			(uuid "f0b84c11-841f-4241-b173-4c414a03dbe8")
 		)
 		(embedded_fonts no)
-		(model "/home/robbe-martens/internship_septentrio/previous_interns/G5Fly-NXP/hardware/common/3d_models/MPQ8904DD-AEC1-LF-Z.STEP"
+		(model "${KIPRJMOD}/../../../common/3d_models/MPQ8904DD-AEC1-LF-Z.STEP"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -17157,7 +17157,7 @@
 			(uuid "727026f2-cbdd-4276-ac1e-c86d1ce8829a")
 		)
 		(embedded_fonts no)
-		(model "/home/robbe-martens/internship_septentrio/previous_interns/G5Fly-NXP/hardware/common/3d_models/XC8111AA01MR-G--3DModel-STEP-510211.STEP"
+		(model "${KIPRJMOD}/../../../common/3d_models/XC8111AA01MR-G--3DModel-STEP-510211.STEP"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -18036,7 +18036,7 @@
 			)
 		)
 		(embedded_fonts no)
-		(model "/home/robbe-martens/internship_septentrio/previous_interns/G5Fly-NXP/hardware/common/3d_models/MPM3632CGQV-Z--3DModel-STEP-269445.STEP"
+		(model "${KIPRJMOD}/../../../common/3d_models/MPM3632CGQV-Z--3DModel-STEP-269445.STEP"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -18272,18 +18272,6 @@
 			(uuid "654759e2-9fab-4000-bb93-fcd353905c10")
 		)
 		(embedded_fonts no)
-		(model "${KICAD_3RD_PARTY}/EasyEDA.3dshapes/FILTER-SMD_4P-L3.2-W2.5-BL_DLW32SH510XK2L.wrl"
-			(hide yes)
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
 		(model "${KIPRJMOD}/../../../common/3d_models/FILTER-SMD_4P-L3.2-W2.5-BL_DLW32SH510XK2L.step"
 			(offset
 				(xyz 0 0 1.7)
@@ -20622,7 +20610,7 @@
 			(uuid "acb28068-2e79-4a35-a3f5-12d690844a11")
 		)
 		(embedded_fonts no)
-		(model "/home/robbe-martens/internship_septentrio/previous_interns/G5Fly-NXP/hardware/common/3d_models/XC8111AA01MR-G--3DModel-STEP-510211.STEP"
+		(model "${KIPRJMOD}/../../../common/3d_models/XC8111AA01MR-G--3DModel-STEP-510211.STEP"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -24270,7 +24258,7 @@
 			(uuid "0559abe2-0b8f-4408-a725-7d0cb2e3978f")
 		)
 		(embedded_fonts no)
-		(model "/home/robbe-martens/internship_septentrio/previous_interns/G5Fly-NXP/hardware/common/3d_models/TJA1462ATK_0Z.STEP"
+		(model "${KIPRJMOD}/../../../common/3d_models/TJA1462ATK_0Z.STEP"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -25194,7 +25182,7 @@
 			(uuid "b6d27b8c-22f9-4549-8ea9-31e1f7f9e0d5")
 		)
 		(embedded_fonts no)
-		(model "/home/robbe-martens/internship_septentrio/previous_interns/G5Fly-NXP/hardware/common/3d_models/MCXA154VLH.step"
+		(model "${KIPRJMOD}/../../../common/3d_models/MCXA154VLH.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -25903,7 +25891,7 @@
 			(uuid "0bdfa93d-2342-487a-b0cf-e0632f729f9a")
 		)
 		(embedded_fonts no)
-		(model "/home/robbe-martens/internship_septentrio/previous_interns/G5Fly-NXP/hardware/common/3d_models/EVQ-P7J01P--3DModel-STEP-510211.STEP"
+		(model "${KIPRJMOD}/../../../common/3d_models/EVQ-P7J01P--3DModel-STEP-510211.STEP"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -27226,7 +27214,7 @@
 			(uuid "c20f7fdb-6316-487f-bf0b-4901c6bcd61e")
 		)
 		(embedded_fonts no)
-		(model "/home/robbe-martens/internship_septentrio/previous_interns/G5Fly-NXP/hardware/common/3d_models/BMM350.step"
+		(model "${KIPRJMOD}/../../../common/3d_models/BMM350.step"
 			(offset
 				(xyz 0 0 0.5)
 			)
