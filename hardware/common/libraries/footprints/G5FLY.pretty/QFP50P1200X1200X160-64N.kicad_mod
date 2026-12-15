@@ -589,7 +589,7 @@
 		(uuid "0ab67133-34ee-48c3-be94-0fe9274dab29")
 	)
 	(embedded_fonts no)
-	(model "MCXA154VLH.stp"
+	(model "${KIPRJMOD}/../../../common/3d_models/MCXA154VLH.step"
 		(offset
 			(xyz 0 0 0)
 		)
