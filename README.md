@@ -47,6 +47,11 @@ G5Fly NXP is part of the [G5Fly](https://github.com/septentrio-gnss/G5Fly) famil
 <summary><strong>Table of contents</strong></summary>
 
 - [Why G5Fly NXP?](#why-g5fly-nxp)
+- [About the project](#about-the-project)
+  - [What is G5Fly?](#what-is-g5fly)
+  - [What is a mosaic-G5 module?](#what-is-a-mosaic-g5-module)
+  - [Who is Septentrio?](#who-is-septentrio)
+  - [Who is NXP?](#who-is-nxp)
 - [Who is this repository for?](#who-is-this-repository-for)
 - **[User guide](#user-guide)**
   - [Use it with the NXP MR-MCXN-T1 hub](#use-it-with-the-nxp-mr-mcxn-t1-hub)
@@ -54,6 +59,7 @@ G5Fly NXP is part of the [G5Fly](https://github.com/septentrio-gnss/G5Fly) famil
   - [Interfaces](#interfaces)
   - [Antenna](#antenna)
 - **[Developer guide](#developer-guide)**
+  - [Deliverables](#deliverables)
   - [Production and manufacturing](#production-and-manufacturing)
   - [Hardware design](#hardware-design)
   - [Firmware development](#firmware-development)
@@ -83,6 +89,38 @@ G5Fly NXP is part of the [G5Fly](https://github.com/septentrio-gnss/G5Fly) famil
     <td align="center" valign="bottom"><img src="resources/board/G5Fly-NXP_fpv_bottom.png" alt="G5Fly NXP FPV version, bottom view" width="460"><br><strong>FPV version, bottom</strong></td>
   </tr>
 </table>
+
+## About the project
+
+### What is G5Fly?
+
+G5Fly is a family of open-source GNSS boards that brings Septentrio's high-precision positioning to drones and mobile robots. Each board combines a Septentrio mosaic-G5 receiver with a microcontroller on a compact board that fits a standard 30.5 x 30.5 mm FPV stack and stacks on the NXP MR-MCXN-T1 hub. G5Fly comes in two variants: [G5Fly STM](https://github.com/septentrio-gnss/G5Fly-STM) and [G5Fly NXP](https://github.com/septentrio-gnss/G5Fly-NXP). This repository is the NXP variant.
+
+### What is a mosaic-G5 module?
+
+The [mosaic-G5](https://www.septentrio.com/en/products/gnss-receivers/gnss-receiver-modules) is a compact GNSS receiver module from Septentrio, engineered for high reliability and precise positioning. It tracks all major GNSS constellations (GPS, Galileo, GLONASS, BeiDou) on multiple frequency bands, providing accurate positions while keeping power consumption low.
+
+Several versions of the mosaic-G5 exist for different applications. The G5Fly prototypes are built with a mosaic-G5 P6.
+
+| Features | [mosaic-G5 P1](https://www.septentrio.com/en/products/gnss-receivers/gnss-receiver-modules/mosaic-g5-p1) | [mosaic-G5 P3](https://www.septentrio.com/en/products/gnss-receivers/gnss-receiver-modules/mosaic-G5-P3) | [mosaic-G5 P3H](https://www.septentrio.com/en/products/gnss-receivers/gnss-receiver-modules/mosaic-G5-P3H) | [mosaic-G5 P6](https://www.septentrio.com/en/products/gnss-receivers/gnss-receiver-modules/mosaic-G5-P6) | [mosaic-G5 P8](https://www.septentrio.com/en/products/gnss-receivers/gnss-receiver-modules/mosaic-g5-p8) |
+|---|---|---|---|---|---|
+| Functionality | High-precision positioning | High-precision positioning | High-precision positioning + heading | High-precision positioning + heading | High-precision positioning + heading with top resilience |
+| Use cases | Robotics (e.g. robotic mowers), GIS devices | UAV, commercial mowers, industrial robotics, survey, marine navigation | Marine navigation, machine control, autonomous vehicles, survey | Autonomous vehicles, marine navigation, machine control, survey | Defense, high-end autonomous systems, robotics, marine navigation, survey, machine control |
+| GNSS bands | Triple-band | Quad-band | Quad-band | Quad-band | Quad-band |
+| RTK support | Yes | Yes | Yes | Yes | Yes |
+| Dual antenna | No | No | Yes | Yes | Yes |
+| Heading | No | No | Yes | Yes | Yes |
+| Anti-jamming and anti-spoofing (AIM+) | Basic | Advanced | Advanced | Premium | Ultra (top resilience) |
+
+### Who is Septentrio?
+
+[Septentrio](https://web.septentrio.com/GH-SSN-home) designs, manufactures and sells high-precision, multi-frequency GNSS receivers for demanding applications. Its receivers are used in many industries: UAVs, robotics, automotive, marine, construction, machine control, precision agriculture, surveying, mapping and scientific research. They deliver positioning down to centimeter level and are designed to keep performing in challenging environments.
+
+Septentrio's technology combines advanced GNSS signal processing with [AIM+ (Advanced Interference Monitoring and Mitigation)](https://www.septentrio.com/en/learn-more/advanced-positioning-technology/aim-anti-jamming-protection), which protects your application against jamming (RF interference) and spoofing (malicious attacks).
+
+### Who is NXP?
+
+[NXP Semiconductors](https://www.nxp.com/) is a global semiconductor company that provides microcontrollers, processors and connectivity solutions for the automotive, industrial and IoT markets. NXP is a partner of Septentrio. Its Mobile Robotics program provides open reference designs such as the MR-MCXN-T1 hub, and its MCX microcontroller family includes the MCXA154 used on G5Fly NXP.
 
 ## Who is this repository for?
 
@@ -139,6 +177,8 @@ The board connects to the hub through `J8`, a Hirose DF40TC(2.5)-50DS-0.4V(51) c
 
 ### Getting started on the MR-MCXN-T1
 
+> 📖 **Full guide: [firmware/robotics/README.md](firmware/robotics/README.md)**: mosaic-G5 configuration, DF40 pins, build and flashing of the hub test application.
+
 1. **Get a board**: have it manufactured from the production files (see [Production and manufacturing](#production-and-manufacturing)).
 2. **Set the antenna voltage**: solder `JP1` according to your antenna (see [Antenna](#antenna)).
 3. **Stack it on the hub**: align `J8` with the hub's DF40 connector, press it in place and fix the board with the mounting screws.
@@ -150,7 +190,7 @@ The board connects to the hub through `J8`, a Hirose DF40TC(2.5)-50DS-0.4V(51) c
 
 The test application reads the mosaic-G5 with Zephyr's built-in `gnss-nmea-generic` driver, which exposes the data through the standard Zephyr GNSS API. It is a good starting point for your own robotics application.
 
-For an overview of the hardware and software integration, see the [MR-MCXN-T1 integration slides](resources/integration/G5Fly-NXP_T1_integration_overview.pdf).
+For an overview of the hardware and software integration, see the [MR-MCXN-T1 integration slides](resources/integration/NXP%20integration%20HW-FW.pdf).
 
 <details>
 <summary><strong>Example console output on the hub, with a GNSS fix</strong></summary>
@@ -165,6 +205,8 @@ NMEA  14:57:03 lat=50848631746 lon=4732135081 alt=83386 sats=27
 </details>
 
 ## Use it on an FPV drone
+
+> 📖 **Full guide: [firmware/fpv/README.md](firmware/fpv/README.md)**: mosaic-G5 configuration, flashing and flight controller parameters for DroneCAN.
 
 G5Fly NXP also fits a standard 30.5 x 30.5 mm FPV stack. On a drone, you can use it in two ways:
 
@@ -220,11 +262,35 @@ An SMA-to-MMCX adapter is often needed to connect these antennas to the board.
 
 This part is for developers who want to manufacture the board, understand its design, change the firmware or contribute to the project.
 
+## Deliverables
+
+This repository provides everything needed to build, use and modify G5Fly NXP.
+
+| Category | Files | Description |
+|---|---|---|
+| Hardware design | [G5FLY.kicad_pro](hardware/versions/v1/kicad/G5FLY.kicad_pro) | KiCad project |
+| | [G5FLY.kicad_sch](hardware/versions/v1/kicad/G5FLY.kicad_sch) | KiCad schematic |
+| | [G5FLY.kicad_pcb](hardware/versions/v1/kicad/G5FLY.kicad_pcb) | KiCad layout (6 layers) |
+| | [G5Fly_NXP_schematics.pdf](resources/schematics/G5Fly_NXP_schematics.pdf) | Schematic in PDF |
+| | [hardware/common/libraries](hardware/common/libraries) | KiCad symbols and footprints |
+| | [hardware/common/3d_models](hardware/common/3d_models) | 3D models of the components, including the [mosaic-G5](hardware/common/3d_models/mosaic-G5.STEP) |
+| | [design-rules.md](hardware/common/design_rules/design-rules.md) | Track, via and clearance rules |
+| Production | [G5Fly_NXP_v1.zip](hardware/versions/v1/kicad/production/G5Fly_NXP_v1.zip) | Gerber files |
+| | [G5Fly_NXP_v1_bom.csv](hardware/versions/v1/kicad/production/G5Fly_NXP_v1_bom.csv) | Bill of materials, with LCSC part numbers |
+| | [G5Fly_NXP_v1_positions.csv](hardware/versions/v1/kicad/production/G5Fly_NXP_v1_positions.csv) | Component placement file (CPL) |
+| Firmware | [firmware/robotics](firmware/robotics) | Zephyr application for the MR-MCXN-T1 hub (NMEA, PPS, Event A) |
+| | [firmware/fpv](firmware/fpv) | Zephyr application for the G5Fly MCXA154 (DroneCAN GPS and compass) |
+| Documentation | [DESIGN.md](DESIGN.md) | Hardware design guide |
+| | [PRODUCTION.md](PRODUCTION.md) | Production and ordering guide |
+| | [firmware/README.md](firmware/README.md) | Firmware overview, with a guide for each application |
+| | [VERSIONING.md](VERSIONING.md), [GUIDELINES.md](GUIDELINES.md) | Board versions and contribution rules |
+| | [NXP integration HW-FW.pdf](resources/integration/NXP%20integration%20HW-FW.pdf) | MR-MCXN-T1 integration slides |
+
 ## Production and manufacturing
 
-The production files in [hardware/versions/v1/kicad/production](hardware/versions/v1/kicad/production/) are ready for JLCPCB: Gerbers ([G5Fly_NXP_v1.zip](hardware/versions/v1/kicad/production/G5Fly_NXP_v1.zip)), BOM with LCSC part numbers, and placement file (CPL). They are generated from the KiCad project. They include the changes made after the September 2026 boards (`R35`, `R36`, PPS on `P3_30`, see [VERSIONING.md](VERSIONING.md)).
+> 📖 **Full guide: [PRODUCTION.md](PRODUCTION.md)**: PCB order parameters, part sourcing, consigned mosaic-G5 modules, placement checks and regeneration of the production files.
 
-The full procedure is in **[PRODUCTION.md](PRODUCTION.md)**: PCB order parameters, part sourcing, consigned mosaic-G5 modules, placement checks and regeneration of the files.
+The production files in [hardware/versions/v1/kicad/production](hardware/versions/v1/kicad/production/) are ready for JLCPCB: Gerbers ([G5Fly_NXP_v1.zip](hardware/versions/v1/kicad/production/G5Fly_NXP_v1.zip)), BOM with LCSC part numbers, and placement file (CPL). They are generated from the KiCad project. They include the changes made after the September 2026 boards (`R35`, `R36`, PPS on `P3_30`, see [VERSIONING.md](VERSIONING.md)).
 
 ### JLCPCB requirements
 
@@ -235,12 +301,7 @@ The full procedure is in **[PRODUCTION.md](PRODUCTION.md)**: PCB order parameter
 
 ## Hardware design
 
-The detailed hardware design guide is in [DESIGN.md](DESIGN.md). It covers:
-
-- Overall architecture and major blocks
-- MCXA154 pin assignments and interfaces
-- How to create a custom derivative board
-- Manufacturing and validation recommendations
+> 📖 **Full guide: [DESIGN.md](DESIGN.md)**: overall architecture, MCXA154 pin assignments and interfaces, custom derivative boards, manufacturing and validation recommendations.
 
 Useful resources:
 
@@ -249,7 +310,9 @@ Useful resources:
 
 ## Firmware development
 
-The [firmware](firmware) folder contains two Zephyr applications. Its [README](firmware/README.md) helps you pick one.
+> 📖 **Full guide: [firmware/README.md](firmware/README.md)**: how to choose between the two Zephyr applications, with a dedicated guide for each one.
+
+The [firmware](firmware) folder contains two Zephyr applications:
 
 - [firmware/robotics](firmware/robotics): runs on the MR-MCXN-T1 hub. The DF40 pin assignment on the hub side (UART, PPS and Event A pins) is described in its [guide](firmware/robotics/README.md#pins-used-on-the-df40-connector).
 - [firmware/fpv](firmware/fpv): runs on the G5Fly MCXA154, DroneCAN GPS and compass for ArduPilot and PX4.
@@ -264,7 +327,7 @@ The [firmware](firmware) folder contains two Zephyr applications. Its [README](f
 
 ## Contributing
 
-Read [GUIDELINES.md](GUIDELINES.md) before contributing, and [VERSIONING.md](VERSIONING.md) for the board versions and the changes between them.
+> 📖 **Read first: [GUIDELINES.md](GUIDELINES.md)** (contribution rules) and **[VERSIONING.md](VERSIONING.md)** (board versions and changes between them).
 
 # License
 
